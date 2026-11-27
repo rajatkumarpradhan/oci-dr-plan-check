@@ -1,0 +1,27 @@
+{
+  "primary_region": "ap-mumbai-1",
+  "standby_region": "ap-hyderabad-1",
+  "systems": [
+    {"id": "sys-1", "name": "orders-db", "tier": "tier1",
+     "standby_enabled": false,
+     "backups": [
+       {"kind": "full", "region": "ap-mumbai-1", "age_days": 2,
+        "restore_tested": false}
+     ]},
+    {"id": "sys-2", "name": "payments-api", "tier": "tier1",
+     "standby_enabled": true,
+     "backups": [
+       {"kind": "full", "region": "ap-hyderabad-1", "age_days": 0,
+        "restore_tested": true}
+     ]},
+    {"id": "sys-3", "name": "internal-wiki", "tier": "tier2",
+     "standby_enabled": false,
+     "backups": []},
+    {"id": "sys-4", "name": "reporting-db", "tier": "tier2",
+     "standby_enabled": false,
+     "backups": [
+       {"kind": "full", "region": "ap-hyderabad-1", "age_days": 12,
+        "restore_tested": false}
+     ]}
+  ]
+}
